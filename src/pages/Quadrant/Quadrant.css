@@ -1,0 +1,167 @@
+/* 四象限样式 */
+.quadrant-page {
+    height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+}
+
+.quadrant-wrapper {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    min-height: 0;
+}
+
+.quadrant-axis-y {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+}
+
+.quadrant-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+
+.quadrant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* 象限排列顺序：右上=重要且紧急，左上=不重要且紧急，右下=重要不紧急，左下=不重要不紧急 */
+.quadrant-grid > :nth-child(1) { order: 2; } /* 重要且紧急 → 右上 */
+.quadrant-grid > :nth-child(2) { order: 1; } /* 不重要但紧急 → 左上 */
+.quadrant-grid > :nth-child(3) { order: 4; } /* 重要不紧急 → 右下 */
+.quadrant-grid > :nth-child(4) { order: 3; } /* 不重要不紧急 → 左下 */
+
+.quadrant-axis-x {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: right;
+    padding-right: 4px;
+    letter-spacing: 0.05em;
+}
+
+.quadrant-cell {
+    border-radius: var(--radius-lg);
+    border: 1px solid;
+    padding: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+
+.quadrant-cell-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.quadrant-cell-label {
+    font-size: 13px;
+    font-weight: 600;
+    flex: 1;
+}
+
+.quadrant-cell-desc {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 99px;
+}
+
+.quadrant-cell-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.7);
+    border-radius: 99px;
+    padding: 1px 7px;
+    font-weight: 600;
+}
+
+.quadrant-task-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-height: 0;
+}
+
+.quadrant-empty {
+    font-size: 12px;
+    color: var(--text-light);
+    padding: 8px 0;
+    text-align: center;
+}
+
+.quadrant-task-chip {
+    background: rgba(255,255,255,0.85);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all var(--transition);
+    border-left-width: 3px;
+    border-left-style: solid;
+}
+
+.quadrant-task-chip:hover {
+    background: #fff;
+    box-shadow: var(--shadow);
+    transform: translateX(2px);
+}
+
+.quadrant-task-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 2px;
+}
+
+.quadrant-task-project {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* 详情弹窗 */
+.quadrant-detail-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    padding: 12px;
+}
+
+.quadrant-detail-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.quadrant-detail-item > :first-child {
+    color: var(--text-muted);
+}
+
+.quadrant-detail-item > :last-child {
+    font-weight: 500;
+}

@@ -1,0 +1,72 @@
+/* ======== 顶部一级导航栏 ======== */
+.topnav {
+    height: var(--topnav-h);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+/* Logo */
+.topnav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 28px;
+    text-decoration: none;
+}
+
+.topnav-logo-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.topnav-logo-text {
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    white-space: nowrap;
+}
+
+/* Tab 导航 */
+.topnav-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    height: 100%;
+}
+
+.topnav-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+    white-space: nowrap;
+}
+
+.topnav-tab:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.topnav-tab--active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}

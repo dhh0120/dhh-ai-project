@@ -1,0 +1,260 @@
+/* 工作任务页 */
+.worktasks-page {
+    max-width: 960px;
+}
+
+/* 筛选条：Tab + 导航并排 */
+.wt-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+/* 自定义日期范围 */
+.wt-custom-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wt-custom-range .form-input {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* 周/月导航 */
+.wt-week-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.wt-week-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 200px;
+    text-align: center;
+}
+
+/* 任务表格 */
+.wt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.wt-th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+}
+
+/* 行 */
+.wt-row {
+    border-bottom: 1px solid var(--border-light);
+    transition: background var(--transition);
+}
+
+.wt-row:hover {
+    background: var(--primary-light);
+}
+
+.wt-row--done .wt-name {
+    text-decoration: line-through;
+    color: var(--text-light);
+}
+
+.wt-row--new {
+    background: rgba(59, 130, 246, 0.04);
+}
+
+/* 单元格 */
+.wt-td {
+    padding: 10px 16px;
+    vertical-align: middle;
+}
+
+.wt-td--click {
+    cursor: pointer;
+}
+
+.wt-td--click:hover {
+    background: rgba(59, 130, 246, 0.06);
+}
+
+.wt-td--editing {
+    padding: 6px 16px;
+}
+
+.wt-td--actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+}
+
+/* 文字样式 */
+.wt-name {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.wt-project {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.wt-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.wt-hours {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.wt-hours--actual {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* 在位编辑输入框 */
+.wt-input {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.wt-input--sm {
+    width: 80px;
+}
+
+/* 删除按钮 */
+.wt-del-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+    opacity: 0;
+}
+
+.wt-row:hover .wt-del-btn {
+    opacity: 1;
+}
+
+.wt-del-btn:hover {
+    background: var(--danger-light);
+    border-color: var(--danger);
+}
+
+/* 合计行 */
+.wt-foot-row {
+    background: var(--surface-2);
+    border-top: 2px solid var(--border);
+}
+
+.wt-foot-label {
+    padding: 10px 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.wt-foot-hours {
+    padding: 10px 16px;
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 导出弹窗 */
+.wt-export-modal {
+    max-width: 760px;
+    max-height: 85vh;
+}
+
+.wt-export-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.wt-export-table-wrap {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+}
+
+/* 弹窗内复用 reports 表格样式 */
+.wt-export-modal .reports-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.wt-export-modal .reports-table th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.wt-export-modal .reports-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+}
+
+.wt-export-modal .reports-td-muted { color: var(--text-muted); white-space: nowrap; }
+.wt-export-modal .reports-td-hours { font-weight: 600; color: var(--primary); white-space: nowrap; }
+.wt-export-modal .reports-td-desc { max-width: 180px; color: var(--text-muted); }
+
+.wt-export-modal .reports-tsv-preview {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 0 0 6px 6px;
+}
+
+.wt-export-modal .reports-tsv-code {
+    font-family: 'Menlo', 'Monaco', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: pre;
+    overflow-x: auto;
+    max-height: 100px;
+    line-height: 1.6;
+}
+

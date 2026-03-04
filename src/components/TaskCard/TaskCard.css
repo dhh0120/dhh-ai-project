@@ -1,0 +1,157 @@
+/* 任务卡片样式 */
+.task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    transition: all var(--transition);
+    position: relative;
+}
+
+.task-card:hover {
+    border-color: var(--primary-muted);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+}
+
+.task-card--done {
+    opacity: 0.65;
+    background: var(--surface-2);
+}
+
+.task-card--compact {
+    padding: 8px 12px;
+}
+
+.task-card-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* 复选框 */
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    transition: all var(--transition);
+    margin-top: 1px;
+}
+
+.task-checkbox:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.task-checkbox--done {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+/* 内容区域 */
+.task-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-card-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.task-card-name--done {
+    text-decoration: line-through;
+    color: var(--text-light);
+}
+
+.task-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.task-card-project {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.task-card-hours,
+.task-card-date {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* 操作按钮 */
+.task-card-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.task-action-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: all var(--transition);
+}
+
+.task-action-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-muted);
+}
+
+.task-action-btn--danger:hover {
+    background: var(--danger-light);
+    border-color: var(--danger);
+}
+
+/* 转为工作任务按钮 */
+.task-action-btn--work:hover {
+    background: rgba(251, 191, 36, 0.15);
+    border-color: #f59e0b;
+}
+
+/* 任务名称行（名称 + 工作任务角标并排） */
+.task-card-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* 工作任务角标 */
+.task-work-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #92400e;
+    background: rgba(251, 191, 36, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 4px;
+    padding: 1px 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}

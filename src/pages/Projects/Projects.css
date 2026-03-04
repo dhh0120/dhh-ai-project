@@ -1,0 +1,127 @@
+/* 项目管理页面 */
+.projects-page {
+    display: flex;
+    gap: 24px;
+    height: calc(100vh - 64px);
+    overflow: hidden;
+}
+
+/* 左侧项目列表 */
+.projects-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.projects-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.project-item {
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.project-item:hover {
+    border-color: var(--primary-muted);
+    box-shadow: var(--shadow);
+}
+
+.project-item--active {
+    background: var(--primary-light);
+    border-color: var(--primary-muted);
+}
+
+.project-item-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.project-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.project-item-actions {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.project-item:hover .project-item-actions {
+    opacity: 1;
+}
+
+.project-item-actions button {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition);
+}
+
+.project-item-actions button:hover {
+    background: rgba(0,0,0,0.08);
+}
+
+/* 右侧内容 */
+.projects-content {
+    flex: 1;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+/* 颜色选择 */
+.color-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.color-dot:hover {
+    transform: scale(1.15);
+}
+
+.color-dot--active {
+    border-color: var(--text);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px currentColor;
+    transform: scale(1.1);
+}

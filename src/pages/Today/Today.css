@@ -1,0 +1,30 @@
+/* 今日看板样式 */
+.today-page {
+    max-width: 760px;
+}
+
+.today-hours-card {
+    margin-bottom: 24px;
+}
+
+.today-hours-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.today-hours-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.today-task-count {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+.today-section {
+    margin-bottom: 24px;
+}

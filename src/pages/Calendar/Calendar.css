@@ -1,0 +1,136 @@
+/* 日历页面 */
+.calendar-page {
+    max-width: 900px;
+    position: relative;
+}
+
+.calendar-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* 星期表头 */
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid var(--border);
+}
+
+.calendar-weekday {
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-2);
+}
+
+/* 日历网格 */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-cell {
+    min-height: 80px;
+    padding: 8px;
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background var(--transition);
+    position: relative;
+}
+
+.calendar-cell:hover {
+    background: var(--primary-light);
+}
+
+.calendar-cell--today .calendar-cell-date {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-cell--selected {
+    background: var(--primary-light);
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.calendar-cell--other-month {
+    opacity: 0.35;
+}
+
+.calendar-cell-date {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.calendar-cell-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.cal-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 1px 5px;
+    border-radius: 99px;
+}
+
+.cal-badge--todo {
+    background: var(--warning-light);
+    color: #92400e;
+}
+
+.cal-badge--done {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.calendar-cell-hours {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+/* 周视图最小高度更高 */
+.calendar-grid--week .calendar-cell {
+    min-height: 120px;
+}
+
+/* 工时不足 8h 的格子背景提醒 */
+.calendar-cell--warn {
+    background: rgba(251, 191, 36, 0.08);
+}
+
+.calendar-cell--warn:hover {
+    background: rgba(251, 191, 36, 0.15);
+}
+
+/* 工时不足提醒标签 */
+.calendar-cell-warn {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #b45309;
+    background: rgba(251, 191, 36, 0.2);
+    border-radius: 4px;
+    padding: 1px 4px;
+    display: inline-block;
+    cursor: help;
+}
